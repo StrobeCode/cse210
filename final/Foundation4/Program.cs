@@ -17,9 +17,22 @@ class Program
         activities.Add(cycling);
         activities.Add(swimming);
 
+        int totalMinutes = 0;
+        double totalDistance = 0;
+
         foreach (Activity activity in activities)
         {
             Console.WriteLine(activity.GetSummary());
+
+            totalMinutes += activity.GetMinutes();
+            totalDistance += activity.GetDistance();
         }
+
+        // Additional workout summary to exceed requirements
+        Console.WriteLine();
+        Console.WriteLine("----- Total Workout Summary -----");
+        Console.WriteLine($"Total Activities: {activities.Count}");
+        Console.WriteLine($"Total Time: {totalMinutes} minutes");
+        Console.WriteLine($"Total Distance: {totalDistance:F1} miles");
     }
 }
